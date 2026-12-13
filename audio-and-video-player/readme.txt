@@ -3,8 +3,8 @@ Contributors: codepeople
 Donate link: https://cpmediaplayer.dwbooster.com
 Tags: video player, audio player, music player, mp3, mp4
 Requires at least: 3.0.5
-Tested up to: 7.1
-Stable tag: 1.3.6
+Tested up to: 7.2
+Stable tag: 1.3.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -160,6 +160,10 @@ A: The video formats supported by browsers are available on the following link:
 6. Inserting a New Audio or Video Player
 
 == Changelog ==
+
+= 1.3.7 =
+
+* Modifies the module that loads the available skins to prevent the use of innerHTML.
 
 = 1.3.6 =
 

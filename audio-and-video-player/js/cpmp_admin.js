@@ -69,7 +69,7 @@ var cpmp = function($){
 			title	= ' - Updates the premium version of plugin to get this skin';
 		if(s.length){
 			$.ajax({
-				url: '//cpmediaplayer.dwbooster.com/cpmp_skins.php',
+				url: 'https://cpmediaplayer.dwbooster.com/cpmp_skins.php',
 				jsonp: 'callback',
 				dataType: 'jsonp',
 				success: function(data){
@@ -80,10 +80,30 @@ var cpmp = function($){
 							skin_list = cpmp_skin_list;
 						}
 
-
 						for(var i=0, h=data.length; i < h; i++){
-							if(inArray(skin_list, data[i].id) == -1)
-							s.append('<a href="'+data[i].link+'" target="_blank" style="margin-left:5px;"><img src="'+data[i].thumbnail+'" title='+data[i].name+( ( !/custom\-skin\-commercial/i.test( data[i].thumbnail ) ) ? '"'+title+'" style="opacity:.3;"' : '""' )+'" border="0" /></a>');
+							if(inArray(skin_list, data[i].id) == -1){
+								var skin_link	= data[i].link,
+									skin_thumb	= data[i].thumbnail,
+									skin_name	= data[i].name,
+									premium		= !/custom\-skin\-commercial/i.test(data[i].thumbnail);
+
+								if(!/^https?:\/\//i.test(skin_link) || !/^https?:\/\//i.test(skin_thumb))
+									continue;
+
+								var a = $('<a></a>')
+										.attr('href', skin_link)
+										.attr('target', '_blank')
+										.attr('style', 'margin-left:5px;'),
+									img = $('<img>')
+										.attr('src', skin_thumb)
+										.attr('title', skin_name + (premium ? title : ''))
+										.attr('border', '0');
+
+								if(premium)
+									img.attr('style', 'opacity:.3;');
+
+								s.append(a.append(img));
+							}
 						}
 					}
 				}
